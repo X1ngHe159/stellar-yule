@@ -1,0 +1,36 @@
+{
+  "name": "星穹之树 · 宇宙尽头的圣诞树",
+  "short_name": "星穹之树",
+  "description": "一棵由十几万颗星辰粒子织成的巨大圣诞树，立在旋涡星系中央。拖动环绕、双指缩放、轻点许愿。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#03040b",
+  "theme_color": "#03040b",
+  "categories": ["entertainment", "graphics", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

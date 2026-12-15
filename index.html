@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#03040b">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="星穹之树：一棵由星辰粒子织成的巨大圣诞树，立在旋涡星系中央。拖动环绕，双指缩放，轻点许愿。">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="星穹之树">
+  <title>星穹之树 · 宇宙尽头的圣诞树</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303040b'/%3E%3Cpath d='M32 7c2.1 14.8 6.2 20.2 21 25-14.8 4.8-18.9 10.2-21 25-2.1-14.8-6.2-20.2-21-25 14.8-4.8 18.9-10.2 21-25Z' fill='%23f2cc88'/%3E%3Ccircle cx='32' cy='32' r='3.4' fill='%23fff8e8'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <main class="stage" id="stage">
+      <canvas id="scene" class="scene" role="img" aria-label="一棵由金色、冰蓝与翡翠色星尘粒子织成的巨大圣诞树，立在旋涡星系中央；树顶是一颗明亮的星，四道星轨环绕树身。"></canvas>
+
+      <div class="ui" id="ui">
+        <header class="hero">
+          <h1 class="hero__title">星穹之树</h1>
+          <p class="hero__tagline">在宇宙的尽头，点一棵树</p>
+        </header>
+
+        <button id="sound-btn" class="sound-btn" type="button" aria-pressed="false" title="开启星夜环境音">
+          <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sound-btn__label" id="sound-label">开声音</span>
+        </button>
+
+        <button id="install-btn" class="install-btn" type="button" aria-label="把星穹之树安装到主屏幕" hidden>安装到主屏</button>
+
+        <p class="guide" id="guide">拖动环绕，滚轮远近，轻点许愿</p>
+
+        <button id="wish-btn" class="wish-btn" type="button" aria-label="许一个愿望，把愿望寄往树顶的星星">
+          <svg class="wish-btn__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 1.8c1 5.9 2.8 8.2 10.2 10.2-7.4 2-9.2 4.3-10.2 10.2C11 16.3 9.2 14 1.8 12 9.2 10 11 7.7 12 1.8Z" fill="currentColor"/>
+          </svg>
+          <span class="wish-btn__text">许愿</span>
+        </button>
+
+        <p class="toast" id="wish-toast" role="status" aria-live="polite"></p>
+      </div>
+
+      <p class="sr-only" id="scene-desc">一棵由星辰粒子构成的巨大圣诞树矗立在旋涡星系中央，四道星轨环绕树身。你可以拖动画面环绕，滚动滚轮或双指缩放远近，轻点画面或按下“许愿”按钮，把愿望送往树顶的星星。</p>
+    </main>
+
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <div class="loader__inner">
+        <svg class="loader__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 1.2c1.05 6.2 3 8.65 10.8 10.8-7.8 2.15-9.75 4.6-10.8 10.8C10.95 16.6 9 14.15 1.2 12 9 9.85 10.95 7.4 12 1.2Z" fill="currentColor"/>
+        </svg>
+        <p class="loader__title">星穹之树</p>
+        <div class="loader__bar" id="loader-bar" role="progressbar" aria-label="场景载入进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <i id="loader-fill"></i>
+        </div>
+        <p class="loader__caption">
+          <span id="loader-label">唤醒深空</span>
+          <span id="loader-pct">0%</span>
+        </p>
+      </div>
+      <div class="loader__error" id="loader-error">
+        <p class="loader__error-title" id="loader-error-title">这台设备暂时无法显示星河</p>
+        <p class="loader__error-text" id="loader-error-text">请使用较新版本的 Chrome、Safari 或 Edge 浏览器重新打开本页。</p>
+      </div>
+    </div>
+
+    <div class="fatal" id="fatal" role="alert" hidden>
+      <div class="fatal__inner">
+        <p class="fatal__title">星河暂时隐去了</p>
+        <p class="fatal__text">图形渲染被系统中断。重新载入，树会重新亮起。</p>
+        <button class="fatal__btn" id="reload-btn" type="button">重新载入</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">请开启 JavaScript 后重新载入本页，星河才会出现。</div>
+  </noscript>
+
+  <script src="js/geometry.js"></script>
+  <script src="js/shaders.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>
