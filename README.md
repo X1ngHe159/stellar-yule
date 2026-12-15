@@ -13,7 +13,7 @@
 - **公网直接访问（推荐，手机）**：打开 <https://x1nghe159.github.io/stellar-yule/>，用手机浏览器即可直接进入场景，不需要下载或安装任何东西。
 - **像 App 一样使用（PWA）**：Android Chrome 可在页面右上角点「安装到主屏」，或从浏览器菜单选择「安装应用 / 添加到主屏幕」；iPhone / iPad Safari 点底部分享按钮，选择「添加到主屏幕」。从主屏幕打开后会以独立窗口运行，首访之后断网也能打开。iOS 上不会自动弹出页面内的「安装到主屏」按钮，用 Safari 的分享菜单即可。
 - **电脑**：直接双击 `index.html`（Windows 也可双击 `start.bat`）。推荐使用较新版本的 Chrome、Edge 或 Safari，并开启硬件加速。
-- **离线 / 局域网备用**：在电脑本项目目录里运行 `python -m http.server 8080`，手机连接同一 Wi-Fi 后访问 `http://电脑的局域网IP:8080`；或把整个目录放到任意静态托管。也可以使用打包好的 `stellar-yule-offline.zip`，解压后双击 `index.html`。
+- **离线 / 局域网备用**：在电脑本项目目录里运行 `python -m http.server 8080`，手机连接同一 Wi-Fi 后访问 `http://电脑的局域网IP:8080`；或把整个目录放到任意静态托管。也可以下载 [stellar-yule-offline.zip](https://github.com/X1ngHe159/stellar-yule/releases/download/v1.0.0/stellar-yule-offline.zip)，解压后双击 `index.html`。
 - 整个项目没有任何外部资源请求；通过 HTTPS 或 `localhost` 打开一次后，Service Worker 会缓存全部资源，之后离线也能运行（仍需要浏览器支持 WebGL2）。
 
 ## 怎么玩
